@@ -96,7 +96,9 @@ class JobResult(BaseModel):
 
 class ClipSEO(BaseModel):
     title: str
-    description: str
+    description: str  # generic/TikTok/IG description (100-250 chars)
+    youtube_shorts_description: str = ""  # YouTube Shorts optimized (up to 100 chars)
+    youtube_description: str = ""  # long-form YouTube description (500-2000 chars)
     tags: list[str] = []
     platform_tips: str = ""
 

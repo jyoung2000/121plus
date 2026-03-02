@@ -32,7 +32,8 @@ def extract_json(raw: str) -> dict:
 
 
 def normalize_seo_data(data: dict) -> dict:
-    """Merge legacy 'hashtags' field into 'tags' and ensure all tags have # prefix."""
+    """Merge legacy 'hashtags' field into 'tags', ensure all tags have # prefix,
+    and default new description fields if missing."""
     tags = list(data.get("tags", []))
     # Merge any separate hashtags field into tags
     hashtags = data.pop("hashtags", [])
@@ -43,6 +44,9 @@ def normalize_seo_data(data: dict) -> dict:
                 tags.append(h)
     # Ensure all tags have # prefix
     data["tags"] = [t if t.startswith("#") else f"#{t}" for t in tags]
+    # Default new YouTube description fields if missing from AI response
+    data.setdefault("youtube_shorts_description", "")
+    data.setdefault("youtube_description", "")
     return data
 
 

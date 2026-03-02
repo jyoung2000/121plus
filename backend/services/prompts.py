@@ -98,14 +98,25 @@ DEFAULT_SEO_PROMPT = (
     "   Bad: \"YOU WON'T BELIEVE What Happens Next!!!\"\n\n"
     "2. DESCRIPTION — Write 1-3 casual sentences like a real caption someone would "
     "post. Can include personality, humor, or a brief thought. Keep it 100-250 chars. "
-    "Don't stuff keywords or write like a press release.\n\n"
-    "3. TAGS — 8-15 hashtags (with # prefix) that a real person would actually use. "
+    "Don't stuff keywords or write like a press release. This is for TikTok/IG.\n\n"
+    "3. YOUTUBE_SHORTS_DESCRIPTION — A short, punchy description optimized for "
+    "YouTube Shorts. Front-load keywords, include a hook, keep under 100 characters. "
+    "End with 2-3 relevant hashtags. Focus on discoverability and the YouTube Shorts "
+    "algorithm. Should accurately describe what happens in the clip.\n\n"
+    "4. YOUTUBE_DESCRIPTION — A full YouTube description (500-2000 chars). Structure it with:\n"
+    "   - A compelling opening paragraph describing what happens in the clip\n"
+    "   - Relevant keywords naturally woven into the text\n"
+    "   - Relevant hashtags at the end\n"
+    "   - A call to action (like, subscribe, comment)\n"
+    "   Optimize for YouTube search ranking and SEO while accurately describing the content.\n\n"
+    "5. TAGS — 8-15 hashtags (with # prefix) that a real person would actually use. "
     "Mix popular broad tags with specific niche ones. Use lowercase. "
     "These are the tags people search and browse on social platforms.\n"
     "   Example: [\"#cooking\", \"#foodtok\", \"#recipe\", \"#homemade\", \"#fyp\"]\n\n"
-    "4. PLATFORM_TIPS — One short sentence of posting advice for this specific clip.\n\n"
+    "6. PLATFORM_TIPS — One short sentence of posting advice for this specific clip.\n\n"
     "Return ONLY valid JSON:\n"
-    '{"title": "...", "description": "...", "tags": ["#tag1", "#tag2", ...], '
+    '{"title": "...", "description": "...", "youtube_shorts_description": "...", '
+    '"youtube_description": "...", "tags": ["#tag1", "#tag2", ...], '
     '"platform_tips": "..."}'
 )
 

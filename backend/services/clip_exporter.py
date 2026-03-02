@@ -228,7 +228,7 @@ def _validate_ass_settings(
     expected_font_size = max(16, round(base_size_px * font_scale))
     expected_bold = ASS_FONT_WEIGHT_MAP.get(font_weight, 0)
     expected_alignment = 2  # Always bottom-center for absolute vertical positioning
-    scaled_outline_width = max(0, round(outline_width * font_scale * 3)) if outline_width > 0 else 0
+    scaled_outline_width = max(0, round(outline_width * font_scale)) if outline_width > 0 else 0
 
     # Expected margins
     expected_margin_h = max(20, int(video_width * (100 - max_width_pct) / 100 / 2))
@@ -1239,11 +1239,16 @@ def _build_filter_chain(
             crop_w = crop_w - (crop_w % 2)
             crop_h = crop_h - (crop_h % 2)
 
-            max_x_offset = src_w - crop_w
+            # Safety: ensure crop never exceeds source dimensions
+            crop_w = min(crop_w, src_w - (src_w % 2))
+            crop_h = min(crop_h, src_h - (src_h % 2))
+
+            max_x_offset = max(0, src_w - crop_w)
+            max_y_offset = max(0, src_h - crop_h)
 
             # Keep vertical crop centered
             y_offset = (src_h - crop_h) // 2
-            y_offset = max(0, min(src_h - crop_h, y_offset))
+            y_offset = max(0, min(max_y_offset, y_offset))
 
             logger.info(
                 "[SubjectTracking] _build_filter_chain: %s→%s, src=%dx%d, crop=%dx%d, max_x_offset=%d",
